@@ -1,0 +1,43 @@
+{
+  "plateNumber": "BKO-4031",
+  "brand": "CITROEN",
+  "model": "C3",
+  "updatedAt": "2026-12-31T17:56:22.423Z",
+  "shop": {
+    "name": "AUTOVERS GT HQ",
+    "address": "",
+    "phones": [],
+    "website": "",
+    "logoUrl": "",
+    "stampUrl": ""
+  },
+  "services": [
+    {
+      "_id": "61020ae3-36cf-466e-99b8-3ff8302905e2",
+      "date": "2026-12-31T17:47:31.562Z",
+      "completedAt": "2026-12-31T17:50:53.898Z",
+      "km": "",
+      "servicesPerformed": [
+        {
+          "categoryTitle": "ΛΑΔΙΑ - ΝΕΡΑ - ΒΑΛΒΟΛΙΝΗ",
+          "items": [
+            {
+              "name": "ΛΑΔΙ ΜΗΧΑΝΗΣ",
+              "action": "ΑΛΛΑΓΗ"
+            }
+          ]
+        },
+        {
+          "categoryTitle": "ΦΙΛΤΡΑ",
+          "items": [
+            {
+              "name": "ΦΙΛΤΡΟ ΛΑΔΙΟΥ",
+              "action": "ΑΛΛΑΓΗ"
+            }
+          ]
+        }
+      ],
+      "notes": "Εισαγωγή από Reception"
+    }
+  ]
+}
