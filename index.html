@@ -3,269 +3,361 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ψηφιακό Βιβλίο Συντήρησης — AUTOVERS GT</title>
-  <meta name="theme-color" content="#0B0D10" />
+  <title>Ψηφιακό Βιβλίο Συντήρησης</title>
+  <meta name="theme-color" content="#1e293b" />
   <style>
-    :root {
-      --bg: #0B0D10;
-      --surface: #12151A;
-      --surface-2: #0E1014;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #F4F4F5;
-      --muted: #A1A1AA;
-      --dim: #71717A;
-      --amber: #D97706;
-      --amber-soft: rgba(217, 119, 6, 0.14);
-      --emerald: #10B981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --red: #EF4444;
-      --red-soft: rgba(239, 68, 68, 0.14);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    .container {
-      max-width: 760px;
+    .page-wrap {
+      min-height: 100vh;
+      padding: 0;
+    }
+    @media (min-width: 768px) {
+      .page-wrap { padding: 16px; }
+    }
+
+    .book-card {
+      max-width: 672px;
       margin: 0 auto;
-      padding: 16px 14px 40px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    @media (min-width: 768px) {
+      .book-card {
+        border-radius: 16px;
+        min-height: auto;
+      }
     }
 
-    .top-accent {
-      height: 3px;
-      background: linear-gradient(90deg, #D97706, #F59E0B, #B45309);
-    }
-
+    /* HEADER */
     .header {
-      background: var(--surface-2);
-      padding: 24px 20px 22px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 32px 24px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
       position: relative;
+      overflow: hidden;
     }
-
-    .shop-logo {
-      max-height: 62px;
-      max-width: 180px;
-      object-fit: contain;
-      margin: 0 auto 10px;
-      display: block;
+    .header-top-bar {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, #2563eb, #6366f1);
     }
-
-    .shop-name {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #FFFFFF;
+    .header-glow {
+      position: absolute;
+      top: -64px; right: -64px;
+      width: 128px; height: 128px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.14);
+      filter: blur(32px);
+      pointer-events: none;
     }
-
-    .subtitle {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--dim);
-      margin-top: 4px;
-    }
-
-    .plate-wrap {
-      margin-top: 16px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .plate-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      padding: 8px 22px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      color: #FBBF24;
-    }
-
-    .vehicle-sub {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:hover { background: rgba(255, 255, 255, 0.06); }
-    .btn-primary {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #FFFFFF;
-    }
-    .btn-primary:hover { background: #B45309; }
-
-    .status-banner {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
+    .header-brand {
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
       gap: 4px;
+      position: relative;
+      z-index: 1;
     }
-    .status-label {
+    .shop-logo {
+      height: 64px;
+      max-width: 200px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+    .shop-name {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+    }
+    .print-subtitle {
+      display: none;
+      font-size: 8px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+    .plate-holder {
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .plate-badge {
+      display: inline-block;
+      color: #60a5fa;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .vehicle-model {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+    }
+    .header-actions {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* NEXT SERVICE CARD */
+    .next-card {
+      background: #eff6ff;
+      border-bottom: 1px solid #dbeafe;
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .next-accent {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: #3b82f6;
+    }
+    .next-label {
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.2em;
-      color: var(--dim);
+      color: rgba(30, 58, 138, 0.45);
+      margin-bottom: 8px;
     }
-    .status-value {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+    .next-msg {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
-    .status-ok { color: #34D399; }
-    .status-warn { color: #FBBF24; }
-    .status-overdue { color: #F87171; }
+    @media (min-width: 640px) {
+      .next-msg { font-size: 30px; }
+    }
+    .text-green { color: #16a34a; }
+    .text-orange { color: #ea580c; }
+    .text-red { color: #dc2626; }
 
-    .section {
-      padding: 18px 16px;
+    /* HISTORY LIST */
+    .history-wrap {
+      padding: 0;
+      flex: 1;
     }
-
-    .section-title {
-      font-size: 11px;
+    @media (min-width: 768px) {
+      .history-wrap { padding: 24px; }
+    }
+    .history-heading-wrap {
+      padding: 16px;
+    }
+    @media (min-width: 768px) {
+      .history-heading-wrap { padding: 0 0 18px 0; }
+    }
+    .history-heading {
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-      margin-bottom: 14px;
+      letter-spacing: 0.1em;
+      color: #1e293b;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
     }
-
     .visit-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 0;
+    }
+    @media (min-width: 768px) {
+      .visit-list { gap: 16px; }
     }
 
-    .visit {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .visit-card {
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
       overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .visit-card:last-child { border-bottom: 0; }
+    @media (min-width: 768px) {
+      .visit-card {
+        border-radius: 16px;
+        border: 1px solid #f1f5f9;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      }
+      .visit-card:hover {
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+      }
     }
 
-    .visit-head {
+    .visit-btn {
       width: 100%;
-      background: transparent;
+      padding: 20px;
+      background: #ffffff;
       border: 0;
-      color: inherit;
-      padding: 14px 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       cursor: pointer;
       text-align: left;
+      transition: background 0.15s ease;
     }
-    .visit-head:hover { background: rgba(255, 255, 255, 0.025); }
+    .visit-btn:hover { background: rgba(248, 250, 252, 0.7); }
+    .visit-card.open .visit-btn { background: #f8fafc; }
 
+    .visit-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .wrench-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .visit-card.open .wrench-box {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.45);
+    }
     .visit-date {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: #1e293b;
     }
-
-    .visit-meta {
+    .visit-km {
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+      color: #64748b;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-style: italic;
+      margin-top: 2px;
     }
-
-    .visit-chevron {
-      font-size: 12px;
-      color: var(--amber);
+    .visit-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      shrink: 0;
+    }
+    .visit-shop-tag {
+      font-size: 10px;
       font-weight: 700;
-      transition: transform 0.2s ease;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      max-width: 120px;
+      text-align: right;
     }
-    .visit.open .visit-chevron { transform: rotate(180deg); }
+    .chevron {
+      color: #94a3b8;
+      transition: transform 0.25s ease, color 0.15s ease;
+      display: flex;
+    }
+    .visit-card.open .chevron {
+      transform: rotate(180deg);
+      color: #2563eb;
+    }
 
     .visit-body {
       display: none;
-      padding: 14px 16px 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #f1f5f9;
+      background: #ffffff;
       position: relative;
     }
-    .visit.open .visit-body { display: block; }
+    .visit-card.open .visit-body { display: block; }
 
-    .stamp-bg {
+    .visit-inner {
+      padding: 24px;
+      position: relative;
+    }
+    .print-visit-bar { display: none; }
+
+    .stamp-watermark {
       position: absolute;
-      right: 14px;
-      bottom: 12px;
-      max-width: 110px;
-      max-height: 70px;
-      object-fit: contain;
-      opacity: 0.14;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 192px;
+      opacity: 0.05;
       pointer-events: none;
+      filter: grayscale(1);
+      mix-blend-mode: multiply;
     }
 
+    .cats-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
     .cat-block {
-      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .cat-block:last-child { margin-bottom: 0; }
-
+    .cat-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-pill {
+      width: 6px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #3b82f6;
+      display: inline-block;
+    }
     .cat-title {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--dim);
-      margin-bottom: 6px;
-      padding-left: 8px;
-      border-left: 2px solid var(--amber);
+      letter-spacing: 0.1em;
+      color: #64748b;
     }
 
     .items-grid {
@@ -273,161 +365,267 @@
       grid-template-columns: 1fr;
       gap: 6px;
     }
-    @media (min-width: 560px) {
+    @media (min-width: 768px) {
       .items-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .item-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #334155;
     }
-
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      white-space: nowrap;
+    .item-name { font-weight: 500; }
+    .action-badge {
+      font-size: 9px;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: -0.02em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
     }
-    .badge-change { background: var(--red-soft); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
-    .badge-check { background: var(--emerald-soft); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
-    .badge-other { background: var(--amber-soft); color: #FCD34D; border-color: rgba(217, 119, 6, 0.35); }
+    .action-change { background: #fee2e2; color: #b91c1c; }
+    .action-other { background: #dcfce7; color: #15803d; }
 
-    .notes-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border-left: 3px solid var(--amber);
-      font-size: 12.5px;
-      color: #D4D4D8;
+    /* NOTES & STAMP */
+    .notes-wrap {
+      margin: 0 16px 16px;
+      padding: 16px;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+      border-left: 4px solid #cbd5e1;
+      border-radius: 0 12px 12px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      font-style: italic;
+      font-size: 14px;
+      color: #475569;
+    }
+    .notes-text {
+      flex: 1;
       white-space: pre-wrap;
       line-height: 1.5;
     }
     .notes-label {
       display: block;
+      font-style: normal;
+      font-weight: 700;
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--dim);
-      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #1e293b;
       margin-bottom: 4px;
     }
+    .notes-stamp {
+      max-width: 120px;
+      max-height: 80px;
+      object-fit: contain;
+      transform: rotate(-2deg);
+      flex-shrink: 0;
+    }
 
+    /* FOOTER */
     .footer {
-      background: var(--surface-2);
-      border-top: 1px solid var(--border);
-      padding: 18px 16px;
-      text-align: center;
-    }
-    .contact-row {
+      background: #1e293b;
+      border-top: 1px solid #e2e8f0;
+      padding: 28px 20px;
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+      justify-content: center;
+      gap: 16px;
+      margin-top: auto;
     }
-    .contact-pill {
+    .footer-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 22px;
+      border-radius: 12px;
+      color: #ffffff;
       text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: background 0.15s ease;
     }
-    .contact-pill:hover { border-color: rgba(217, 119, 6, 0.5); }
-    .footer-note {
-      font-size: 11px;
-      color: var(--dim);
+    .footer-pill:hover { background: rgba(255, 255, 255, 0.12); }
+    .pill-icon-phone {
+      width: 34px; height: 34px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
+    .pill-icon-web {
+      width: 34px; height: 34px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .print-footer { display: none; }
 
-    .search-box {
-      padding: 28px 20px;
+    /* SEARCH / EMPTY / LOADING */
+    .state-box {
+      padding: 48px 24px;
       text-align: center;
+      color: #64748b;
     }
     .search-form {
       display: flex;
       gap: 8px;
-      max-width: 380px;
-      margin: 18px auto 0;
+      max-width: 360px;
+      margin: 20px auto 0;
     }
     .search-input {
       flex: 1;
-      min-height: 48px;
+      height: 46px;
       padding: 0 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: #FFFFFF;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-align: center;
       outline: none;
     }
-    .search-input:focus { border-color: var(--amber); }
-
-    .state-box {
-      padding: 48px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
+    .search-input:focus { border-color: #2563eb; background: #ffffff; }
+    .search-btn {
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 0;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
     }
+    .search-btn:hover { background: #1d4ed8; }
     .spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid rgba(255, 255, 255, 0.1);
-      border-top-color: var(--amber);
+      width: 32px; height: 32px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #2563eb;
       border-radius: 50%;
       margin: 0 auto 12px;
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* COMPACT 3-COLUMN A4 PRINT LAYOUT (Matches ServiceBook.jsx isPrinting) */
     @media print {
-      html, body { background: #FFFFFF !important; color: #111827 !important; }
-      .container { max-width: 100%; padding: 0; }
-      .card { background: #FFFFFF !important; border: 0; box-shadow: none; border-radius: 0; }
-      .header, .footer, .status-banner { background: #FFFFFF !important; color: #111827 !important; border-color: #E5E7EB !important; }
-      .shop-name, .visit-date { color: #111827 !important; }
-      .plate-badge { background: #F9FAFB !important; color: #111827 !important; border: 1.5px solid #111827 !important; }
-      .header-actions, .visit-chevron, .no-print { display: none !important; }
-      .visit { background: #FFFFFF !important; border: 1px solid #D1D5DB !important; break-inside: avoid; }
-      .visit-body { display: block !important; border-color: #E5E7EB !important; }
-      .item-row { background: #F9FAFB !important; border-color: #E5E7EB !important; color: #111827 !important; }
-      .notes-box { background: #F9FAFB !important; color: #374151 !important; }
-      .badge-change { background: #FEE2E2 !important; color: #991B1B !important; }
-      .badge-check { background: #D1FAE5 !important; color: #065F46 !important; }
-      .badge-other { background: #FEF3C7 !important; color: #92400E !important; }
-      .stamp-bg { opacity: 0.45 !important; }
-      .contact-pill { background: #FFFFFF !important; color: #111827 !important; border-color: #D1D5DB !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page-wrap { padding: 0 !important; }
+      .book-card { max-width: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+      .header {
+        padding: 8px 16px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        text-align: left !important;
+      }
+      .header-glow, .header-actions, .visit-btn, .stamp-watermark { display: none !important; }
+      .header-brand { align-items: flex-start !important; }
+      .shop-logo { height: 32px !important; margin-bottom: 2px !important; }
+      .shop-name { font-size: 11px !important; }
+      .print-subtitle { display: block !important; }
+      .plate-holder { margin-top: 0 !important; text-align: right !important; }
+      .plate-badge { font-size: 12px !important; padding: 2px 10px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+      .vehicle-model { font-size: 9px !important; margin-top: 1px !important; }
+
+      .next-card {
+        padding: 6px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 20px !important;
+      }
+      .next-label { font-size: 8px !important; margin-bottom: 0 !important; }
+      .next-msg { font-size: 12px !important; }
+
+      .history-wrap { padding: 10px 4px !important; }
+      .history-heading-wrap { padding: 0 0 8px 0 !important; }
+      .visit-list { gap: 12px !important; }
+      .visit-card { border: 1px solid #e2e8f0 !important; border-radius: 8px !important; box-shadow: none !important; break-inside: avoid; }
+      .visit-body { display: block !important; border-top: 0 !important; }
+      .visit-inner { padding: 8px 10px !important; }
+
+      .print-visit-bar {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+      }
+      .pvb-date { font-weight: 700; font-size: 11px; color: #1e293b; }
+      .pvb-km { font-weight: 700; font-size: 10px; color: #2563eb; font-family: monospace; }
+      .pvb-shop { font-weight: 700; font-size: 9px; color: #94a3b8; text-transform: uppercase; font-style: italic; padding-left: 8px; border-left: 1px solid #e2e8f0; }
+
+      .cats-wrap {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px 14px !important;
+      }
+      .cat-block { border-left: 2px solid #f1f5f9; padding-left: 8px; gap: 3px !important; }
+      .cat-pill { display: none !important; }
+      .cat-title { font-size: 7.5px !important; color: #94a3b8 !important; letter-spacing: 0 !important; }
+      .items-grid { grid-template-columns: 1fr !important; gap: 2px !important; }
+      .item-row { background: transparent !important; border: 0 !important; border-bottom: 1px solid #f8fafc !important; padding: 2px 0 !important; font-size: 10px !important; border-radius: 0 !important; }
+      .action-badge { background: transparent !important; padding: 0 !important; font-size: 9px !important; }
+
+      .notes-wrap {
+        margin: 0 !important;
+        padding: 6px 10px !important;
+        background: #ffffff !important;
+        border-left: 0 !important;
+        border-radius: 0 !important;
+        font-size: 10px !important;
+      }
+      .notes-stamp { max-width: 100px !important; max-height: 60px !important; }
+
+      .footer {
+        padding: 8px 16px !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+      }
+      .footer-pill { display: none !important; }
+      .print-footer {
+        display: flex !important;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .pf-left { font-size: 8.5px; color: rgba(255, 255, 255, 0.65); }
+      .pf-right { font-size: 7.5px; color: rgba(255, 255, 255, 0.4); text-transform: uppercase; letter-spacing: 0.12em; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div id="app" class="card">
-      <div class="top-accent"></div>
+  <div class="page-wrap">
+    <div id="app" class="book-card">
       <div class="state-box">
         <div class="spinner"></div>
-        Φόρτωση Ψηφιακού Βιβλίου Συντήρησης...
+        Φόρτωση...
       </div>
     </div>
   </div>
@@ -435,6 +633,13 @@
   <script>
     (function () {
       const app = document.getElementById('app');
+
+      const ICON_DOWNLOAD = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+      const ICON_HISTORY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>';
+      const ICON_WRENCH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+      const ICON_CHEVRON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+      const ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+      const ICON_GLOBE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
 
       function esc(str) {
         return String(str == null ? '' : str)
@@ -468,57 +673,50 @@
         if (!iso) return '—';
         const d = new Date(iso);
         if (Number.isNaN(d.getTime())) return '—';
-        return d.toLocaleDateString('el-GR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        return d.toLocaleDateString('el-GR');
       }
 
-      function badgeClass(action) {
-        const a = String(action || '');
-        if (a.includes('ΑΛΛΑΓΗ')) return 'badge-change';
-        if (a.includes('ΕΛΕΓΧΟΣ')) return 'badge-check';
-        return 'badge-other';
-      }
-
-      function computeNextService(services) {
+      function calculateNextService(services) {
         if (!Array.isArray(services) || services.length === 0) return null;
-        const lastOil = services.find(s =>
-          Array.isArray(s.servicesPerformed) &&
-          s.servicesPerformed.some(cat =>
-            Array.isArray(cat.items) &&
-            cat.items.some(it => it.name === 'ΛΑΔΙ ΜΗΧΑΝΗΣ' && it.action === 'ΑΛΛΑΓΗ')
-          )
-        );
+        const lastOil = services.find(function (s) {
+          return Array.isArray(s.servicesPerformed) &&
+            s.servicesPerformed.some(function (cat) {
+              return Array.isArray(cat.items) &&
+                cat.items.some(function (it) {
+                  return it.name === 'ΛΑΔΙ ΜΗΧΑΝΗΣ' && it.action === 'ΑΛΛΑΓΗ';
+                });
+            });
+        });
         if (!lastOil) {
-          return { text: 'Προτείνεται τακτικός έλεγχος', cls: 'status-warn' };
+          return { msg: 'Προτείνεται Έλεγχος', cls: 'text-orange' };
         }
-        const kmNum = Number(lastOil.km || 0);
-        const nextKm = kmNum > 0 ? (kmNum + 10000).toLocaleString('el-GR') + ' χλμ' : null;
-        const baseDate = new Date(lastOil.completedAt || lastOil.date);
-        if (Number.isNaN(baseDate.getTime())) {
-          return { text: nextKm ? 'Επόμενο Service: ' + nextKm : 'Ενημερωμένο', cls: 'status-ok' };
-        }
-        const nextDate = new Date(baseDate.getTime());
+        const lastKm = parseInt(lastOil.km || '0', 10) || 0;
+        const nextKm = lastKm + 10000;
+        const nextDate = new Date(lastOil.completedAt || lastOil.date);
         nextDate.setFullYear(nextDate.getFullYear() + 1);
-        const overdue = new Date() > nextDate;
-        const dateStr = nextDate.toLocaleDateString('el-GR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-        if (overdue) {
-          return { text: 'Εκπρόθεσμο Service (έως ' + dateStr + ')', cls: 'status-overdue' };
-        }
+        const isOverdue = new Date() > nextDate;
         return {
-          text: 'Επόμενο Service: ' + (nextKm ? nextKm + ' ή ' : '') + dateStr,
-          cls: 'status-ok'
+          msg: isOverdue ? 'ΕΚΠΡΟΘΕΣΜΟ!' : ('Επόμενο: ' + nextKm + ' χλμ / ' + nextDate.toLocaleDateString('el-GR')),
+          cls: isOverdue ? 'text-red' : 'text-green'
         };
       }
 
       function renderSearch(errorMsg, initialPlate) {
         app.innerHTML =
-          '<div class="top-accent"></div>' +
-          '<div class="search-box">' +
-            '<div class="shop-name">AUTOVERS GT</div>' +
-            '<div class="subtitle">Ψηφιακό Βιβλίο Συντήρησης</div>' +
-            (errorMsg ? '<p style="margin-top:16px;color:#FCA5A5;font-size:13px;">' + esc(errorMsg) + '</p>' : '') +
+          '<div class="header">' +
+            '<div class="header-top-bar"></div>' +
+            '<div class="header-brand">' +
+              '<h1 class="shop-name">AUTOVERS GT</h1>' +
+              '<p style="font-size:11px;color:#94a3b8;margin-top:4px;letter-spacing:0.12em;text-transform:uppercase;">Ψηφιακό Βιβλίο Συντήρησης</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="state-box">' +
+            (errorMsg
+              ? '<p style="color:#dc2626;font-weight:600;margin-bottom:8px;">' + esc(errorMsg) + '</p>'
+              : '<p>Πληκτρολογήστε μια πινακίδα...</p>') +
             '<form id="plateForm" class="search-form">' +
               '<input id="plateInput" class="search-input" placeholder="ABC-1234" value="' + esc(initialPlate || '') + '" autocomplete="off" />' +
-              '<button type="submit" class="btn btn-primary">Αναζήτηση</button>' +
+              '<button type="submit" class="search-btn">Αναζήτηση</button>' +
             '</form>' +
           '</div>';
 
@@ -536,7 +734,7 @@
         const shop = data.shop || {};
         const services = Array.isArray(data.services) ? data.services : [];
         const vehicleLine = [data.brand, data.model].filter(Boolean).join(' ');
-        const nextSrv = computeNextService(services);
+        const nextSrv = calculateNextService(services);
 
         document.title = 'Service Book — ' + (data.plateNumber || '');
 
@@ -544,101 +742,139 @@
         if (services.length === 0) {
           visitsHtml = '<div class="state-box">Δεν υπάρχουν ακόμα ολοκληρωμένες εργασίες για αυτό το όχημα.</div>';
         } else {
-          visitsHtml = services.map(function (srv, idx) {
-            const openClass = idx === 0 ? ' open' : '';
-            const kmText = srv.km ? Number(srv.km).toLocaleString('el-GR') + ' χλμ' : 'ΧΛΜ: —';
+          visitsHtml = services.map(function (srv) {
+            const dateStr = formatGreekDate(srv.completedAt || srv.date);
+            const kmStr = srv.km ? ('ΧΛΜ: ' + srv.km) : 'N/A';
+
             const catsHtml = (srv.servicesPerformed || []).map(function (cat) {
-              const itemsHtml = (cat.items || []).map(function (it) {
+              const itemsHtml = (cat.items || []).map(function (item) {
+                const actCls = item.action === 'ΑΛΛΑΓΗ' ? 'action-change' : 'action-other';
                 return (
                   '<div class="item-row">' +
-                    '<span>' + esc(it.name) + '</span>' +
-                    '<span class="badge ' + badgeClass(it.action) + '">' + esc(it.action || 'ΕΓΙΝΕ') + '</span>' +
+                    '<span class="item-name">' + esc(item.name) + '</span>' +
+                    '<span class="action-badge ' + actCls + '">' + esc(item.action || 'ΕΓΙΝΕ') + '</span>' +
                   '</div>'
                 );
               }).join('');
               return (
                 '<div class="cat-block">' +
-                  '<div class="cat-title">' + esc(cat.categoryTitle) + '</div>' +
+                  '<div class="cat-heading"><span class="cat-pill"></span><span class="cat-title">' + esc(cat.categoryTitle) + '</span></div>' +
                   '<div class="items-grid">' + itemsHtml + '</div>' +
                 '</div>'
               );
             }).join('');
 
-            const notesHtml = srv.notes
-              ? '<div class="notes-box"><span class="notes-label">Τεχνικές Σημειώσεις</span>' + esc(srv.notes) + '</div>'
-              : '';
-
-            const stampHtml = shop.stampUrl
-              ? '<img class="stamp-bg" src="' + esc(shop.stampUrl) + '" alt="Σφραγίδα" />'
+            const hasNotesOrStamp = Boolean(srv.notes || shop.stampUrl);
+            const notesSection = hasNotesOrStamp
+              ? '<div class="notes-wrap">' +
+                  '<div class="notes-text">' +
+                    (srv.notes ? '<span class="notes-label">Σημειώσεις:</span>' + esc(srv.notes) : '') +
+                  '</div>' +
+                  (shop.stampUrl ? '<img class="notes-stamp" src="' + esc(shop.stampUrl) + '" alt="Stamp" />' : '') +
+                '</div>'
               : '';
 
             return (
-              '<div class="visit' + openClass + '" data-visit>' +
-                '<button type="button" class="visit-head">' +
-                  '<div>' +
-                    '<div class="visit-date">' + esc(formatGreekDate(srv.completedAt || srv.date)) + '</div>' +
-                    '<div class="visit-meta">' + esc(kmText) + '</div>' +
+              '<div class="visit-card" data-visit>' +
+                '<button type="button" class="visit-btn">' +
+                  '<div class="visit-left">' +
+                    '<div class="wrench-box">' + ICON_WRENCH + '</div>' +
+                    '<div>' +
+                      '<div class="visit-date">' + esc(dateStr) + '</div>' +
+                      '<div class="visit-km">' + esc(kmStr) + '</div>' +
+                    '</div>' +
                   '</div>' +
-                  '<span class="visit-chevron">▼</span>' +
+                  '<div class="visit-right">' +
+                    '<span class="visit-shop-tag">' + esc(shop.name || '') + '</span>' +
+                    '<span class="chevron">' + ICON_CHEVRON + '</span>' +
+                  '</div>' +
                 '</button>' +
                 '<div class="visit-body">' +
-                  catsHtml +
-                  notesHtml +
-                  stampHtml +
+                  '<div class="visit-inner">' +
+                    '<div class="print-visit-bar">' +
+                      '<span class="pvb-date">' + esc(dateStr) + '</span>' +
+                      (srv.km ? '<span class="pvb-km">ΧΛΜ: ' + esc(srv.km) + '</span>' : '') +
+                      '<span class="pvb-shop">' + esc(shop.name || '') + '</span>' +
+                    '</div>' +
+                    (shop.stampUrl ? '<img class="stamp-watermark" src="' + esc(shop.stampUrl) + '" alt="Stamp" />' : '') +
+                    '<div class="cats-wrap">' + catsHtml + '</div>' +
+                  '</div>' +
+                  notesSection +
                 '</div>' +
               '</div>'
             );
           }).join('');
         }
 
-        const phonesHtml = (Array.isArray(shop.phones) ? shop.phones : []).filter(Boolean).map(function (p) {
-          return '<a class="contact-pill" href="tel:' + esc(p) + '">📞 ' + esc(p) + '</a>';
+        const phones = (Array.isArray(shop.phones) ? shop.phones : []).filter(Boolean);
+        const phonesHtml = phones.map(function (phone) {
+          return (
+            '<a class="footer-pill" href="tel:' + esc(phone) + '">' +
+              '<span class="pill-icon-phone">' + ICON_PHONE + '</span>' +
+              '<span>' + esc(phone) + '</span>' +
+            '</a>'
+          );
         }).join('');
 
-        const websiteHtml = shop.website
-          ? '<a class="contact-pill" href="' + esc(shop.website.startsWith('http') ? shop.website : 'https://' + shop.website) + '" target="_blank" rel="noreferrer">🌐 Ιστοσελίδα</a>'
+        const websiteUrl = shop.website
+          ? (shop.website.startsWith('http') ? shop.website : 'https://' + shop.website)
+          : '';
+        const websiteHtml = websiteUrl
+          ? '<a class="footer-pill" href="' + esc(websiteUrl) + '" target="_blank" rel="noreferrer">' +
+              '<span class="pill-icon-web">' + ICON_GLOBE + '</span>' +
+              '<span style="text-transform:uppercase;letter-spacing:0.1em;font-size:13px;">Website</span>' +
+            '</a>'
           : '';
 
         app.innerHTML =
-          '<div class="top-accent"></div>' +
           '<header class="header">' +
-            (shop.logoUrl ? '<img class="shop-logo" src="' + esc(shop.logoUrl) + '" alt="Logo" />' : '') +
-            '<h1 class="shop-name">' + esc(shop.name || 'AUTOVERS GT') + '</h1>' +
-            '<div class="subtitle">Ψηφιακό Βιβλίο Συντήρησης</div>' +
-            '<div class="plate-wrap">' +
-              '<div class="plate-badge">' + esc(data.plateNumber) + '</div>' +
-              (vehicleLine ? '<div class="vehicle-sub">' + esc(vehicleLine) + '</div>' : '') +
+            '<div class="header-top-bar"></div>' +
+            '<div class="header-glow"></div>' +
+            '<div class="header-brand">' +
+              (shop.logoUrl ? '<img class="shop-logo" src="' + esc(shop.logoUrl) + '" alt="Logo" />' : '') +
+              '<h1 class="shop-name">' + esc(shop.name || 'Συνεργείο') + '</h1>' +
+              '<p class="print-subtitle">Ψηφιακό Βιβλίο Συντήρησης</p>' +
             '</div>' +
-            '<div class="header-actions no-print">' +
-              '<button type="button" id="printBtn" class="btn btn-primary">🖨️ Εκτύπωση / Αποθήκευση PDF</button>' +
+            '<div class="plate-holder">' +
+              '<span class="plate-badge">' + esc(data.plateNumber) + '</span>' +
+              (vehicleLine ? '<div class="vehicle-model">' + esc(vehicleLine) + '</div>' : '') +
+            '</div>' +
+            '<div class="header-actions">' +
+              '<button type="button" id="printBtn" class="icon-btn" title="Λήψη / Εκτύπωση PDF">' + ICON_DOWNLOAD + '</button>' +
             '</div>' +
           '</header>' +
           (nextSrv
-            ? '<div class="status-banner">' +
-                '<div class="status-label">Κατάσταση Συντήρησης</div>' +
-                '<div class="status-value ' + nextSrv.cls + '">' + esc(nextSrv.text) + '</div>' +
+            ? '<div class="next-card">' +
+                '<div class="next-accent"></div>' +
+                '<p class="next-label">ΚΑΤΑΣΤΑΣΗ ΣΥΝΤΗΡΗΣΗΣ</p>' +
+                '<h2 class="next-msg ' + nextSrv.cls + '">' + esc(nextSrv.msg) + '</h2>' +
               '</div>'
             : '') +
-          '<main class="section">' +
-            '<div class="section-title">' +
-              '<span>Ιστορικό Εργασιών</span>' +
-              '<span>' + services.length + (services.length === 1 ? ' επίσκεψη' : ' επισκέψεις') + '</span>' +
+          '<main class="history-wrap">' +
+            '<div class="history-heading-wrap">' +
+              '<h3 class="history-heading">' + ICON_HISTORY + ' Ιστορικό Εργασιών</h3>' +
             '</div>' +
             '<div class="visit-list">' + visitsHtml + '</div>' +
           '</main>' +
           '<footer class="footer">' +
-            ((phonesHtml || websiteHtml) ? '<div class="contact-row">' + phonesHtml + websiteHtml + '</div>' : '') +
-            (shop.address ? '<div class="footer-note" style="margin-bottom:6px;">' + esc(shop.address) + '</div>' : '') +
-            '<div class="footer-note">Τελευταία ενημέρωση: ' + esc(formatGreekDate(data.updatedAt)) + ' • AUTOVERS GT Digital Service Book</div>' +
+            phonesHtml +
+            websiteHtml +
+            '<div class="print-footer">' +
+              '<span class="pf-left">' + esc(shop.name || '') + (phones.length ? ' | Τηλ: ' + esc(phones.join(', ')) : '') + '</span>' +
+              '<span class="pf-right">Powered by Geoter Service App</span>' +
+            '</div>' +
           '</footer>';
 
         document.getElementById('printBtn').addEventListener('click', function () {
           window.print();
         });
 
-        app.querySelectorAll('[data-visit] .visit-head').forEach(function (btn) {
+        app.querySelectorAll('[data-visit] .visit-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            btn.parentElement.classList.toggle('open');
+            const card = btn.parentElement;
+            const wasOpen = card.classList.contains('open');
+            app.querySelectorAll('[data-visit].open').forEach(function (el) { el.classList.remove('open'); });
+            if (!wasOpen) card.classList.add('open');
           });
         });
       }
@@ -650,21 +886,19 @@
           renderSearch('', '');
           return;
         }
-        app.innerHTML =
-          '<div class="top-accent"></div>' +
-          '<div class="state-box"><div class="spinner"></div>Φόρτωση ιστορικού για <strong>' + esc(safePlate) + '</strong>...</div>';
+        app.innerHTML = '<div class="state-box"><div class="spinner"></div>Φόρτωση...</div>';
 
         try {
           const url = './data/' + encodeURIComponent(safePlate) + '.json?t=' + Date.now();
           const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) {
-            renderSearch('Δεν βρέθηκε ψηφιακό βιβλίο συντήρησης για την πινακίδα ' + safePlate + '.', safePlate);
+            renderSearch('Το όχημα ' + safePlate + ' δεν βρέθηκε.', safePlate);
             return;
           }
           const data = await res.json();
           renderBook(data);
         } catch (err) {
-          renderSearch('Αδυναμία φόρτωσης δεδομένων. Ελέγξτε τη σύνδεση internet και δοκιμάστε ξανά.', safePlate);
+          renderSearch('Αδυναμία φόρτωσης δεδομένων. Ελέγξτε τη σύνδεση internet.', safePlate);
         }
       }
 
