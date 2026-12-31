@@ -1,0 +1,34 @@
+{
+  "plateNumber": "NIO-4526",
+  "brand": "",
+  "model": "",
+  "updatedAt": "2026-12-31T17:56:20.407Z",
+  "shop": {
+    "name": "AUTOVERS GT HQ",
+    "address": "",
+    "phones": [],
+    "website": "",
+    "logoUrl": "",
+    "stampUrl": ""
+  },
+  "services": [
+    {
+      "_id": "03001d2a-c961-496f-a727-1f35d631e32d",
+      "date": "2026-12-29T20:26:53.244Z",
+      "completedAt": "2026-12-31T17:38:02.436Z",
+      "km": "",
+      "servicesPerformed": [
+        {
+          "categoryTitle": "ΛΑΔΙΑ - ΝΕΡΑ - ΒΑΛΒΟΛΙΝΗ",
+          "items": [
+            {
+              "name": "ΛΑΔΙ ΜΗΧΑΝΗΣ",
+              "action": "ΑΛΛΑΓΗ"
+            }
+          ]
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}
