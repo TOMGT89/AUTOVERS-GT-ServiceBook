@@ -1,0 +1,39 @@
+{
+  "plateNumber": "DEMO-0000",
+  "brand": "AUTOVERS",
+  "model": "Demo Vehicle",
+  "updatedAt": "2026-12-31T17:45:00.000Z",
+  "shop": {
+    "name": "AUTOVERS GT Service",
+    "address": "",
+    "phones": [],
+    "website": "",
+    "logoUrl": "",
+    "stampUrl": ""
+  },
+  "services": [
+    {
+      "_id": "demo-service-1",
+      "date": "2026-12-31T17:45:00.000Z",
+      "completedAt": "2026-12-31T17:45:00.000Z",
+      "km": "85000",
+      "servicesPerformed": [
+        {
+          "categoryTitle": "ΛΑΔΙΑ - ΝΕΡΑ - ΒΑΛΒΟΛΙΝΗ",
+          "items": [
+            { "name": "ΛΑΔΙ ΜΗΧΑΝΗΣ", "action": "ΑΛΛΑΓΗ" },
+            { "name": "ΥΓΡΑ ΦΡΕΝΩΝ", "action": "ΕΛΕΓΧΟΣ" }
+          ]
+        },
+        {
+          "categoryTitle": "ΦΙΛΤΡΑ",
+          "items": [
+            { "name": "ΦΙΛΤΡΟ ΛΑΔΙΟΥ", "action": "ΑΛΛΑΓΗ" },
+            { "name": "ΦΙΛΤΡΟ ΑΕΡΟΣ", "action": "ΑΛΛΑΓΗ" }
+          ]
+        }
+      ],
+      "notes": "Γενικός έλεγχος οχήματος ΟΚ."
+    }
+  ]
+}
