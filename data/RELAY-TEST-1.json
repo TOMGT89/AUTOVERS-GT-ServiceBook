@@ -1,0 +1,47 @@
+{
+  "plateNumber": "RELAY-TEST-1",
+  "brand": "Mercedes",
+  "model": "A180",
+  "updatedAt": "2027-01-01T13:10:40.699Z",
+  "shop": {
+    "id": "relay-shop-a",
+    "name": "Συνεργείο Α (Relay Test)",
+    "phones": [
+      "2101111111"
+    ],
+    "website": "",
+    "logoUrl": "",
+    "stampUrl": ""
+  },
+  "services": [
+    {
+      "_id": "rel-a-1",
+      "shopId": "relay-shop-a",
+      "shop": {
+        "id": "relay-shop-a",
+        "name": "Συνεργείο Α (Relay Test)",
+        "phones": [
+          "2101111111"
+        ],
+        "website": "",
+        "logoUrl": "",
+        "stampUrl": ""
+      },
+      "date": "2027-01-01T09:00:00.000Z",
+      "completedAt": "2027-01-01T09:00:00.000Z",
+      "km": "55000",
+      "servicesPerformed": [
+        {
+          "categoryTitle": "ΛΑΔΙΑ - ΝΕΡΑ - ΒΑΛΒΟΛΙΝΗ",
+          "items": [
+            {
+              "name": "ΛΑΔΙ ΜΗΧΑΝΗΣ",
+              "action": "ΑΛΛΑΓΗ"
+            }
+          ]
+        }
+      ],
+      "notes": "Εργασία από Συνεργείο Α"
+    }
+  ]
+}
