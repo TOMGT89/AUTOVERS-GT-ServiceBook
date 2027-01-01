@@ -2,14 +2,15 @@
   "plateNumber": "NIO-4526",
   "brand": "",
   "model": "",
-  "updatedAt": "2026-12-31T17:56:20.407Z",
+  "updatedAt": "2027-01-01T13:44:28.912Z",
   "shop": {
     "name": "AUTOVERS GT HQ",
     "address": "",
     "phones": [],
     "website": "",
     "logoUrl": "",
-    "stampUrl": ""
+    "stampUrl": "",
+    "id": "__legacy__"
   },
   "services": [
     {
@@ -28,7 +29,17 @@
           ]
         }
       ],
-      "notes": ""
+      "notes": "",
+      "shopId": "__legacy__",
+      "shop": {
+        "name": "AUTOVERS GT HQ",
+        "address": "",
+        "phones": [],
+        "website": "",
+        "logoUrl": "",
+        "stampUrl": "",
+        "id": "__legacy__"
+      }
     }
   ]
 }
