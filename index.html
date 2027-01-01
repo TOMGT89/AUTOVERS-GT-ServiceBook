@@ -731,10 +731,19 @@
       }
 
       function renderBook(data) {
-        const shop = data.shop || {};
+        const defaultShop = data.shop || {};
         const services = Array.isArray(data.services) ? data.services : [];
         const vehicleLine = [data.brand, data.model].filter(Boolean).join(' ');
         const nextSrv = calculateNextService(services);
+
+        const uniqueShops = new Set();
+        services.forEach(function (srv) {
+          const vs = srv.shop || defaultShop;
+          const key = srv.shopId || vs.id || vs.name || '';
+          if (key) uniqueShops.add(String(key));
+        });
+        const networkShopCount = uniqueShops.size;
+        const shop = (services[0] && services[0].shop) ? services[0].shop : defaultShop;
 
         document.title = 'Service Book — ' + (data.plateNumber || '');
 
@@ -743,6 +752,7 @@
           visitsHtml = '<div class="state-box">Δεν υπάρχουν ακόμα ολοκληρωμένες εργασίες για αυτό το όχημα.</div>';
         } else {
           visitsHtml = services.map(function (srv) {
+            const visitShop = srv.shop || defaultShop;
             const dateStr = formatGreekDate(srv.completedAt || srv.date);
             const kmStr = srv.km ? ('ΧΛΜ: ' + srv.km) : 'N/A';
 
@@ -764,13 +774,13 @@
               );
             }).join('');
 
-            const hasNotesOrStamp = Boolean(srv.notes || shop.stampUrl);
+            const hasNotesOrStamp = Boolean(srv.notes || visitShop.stampUrl);
             const notesSection = hasNotesOrStamp
               ? '<div class="notes-wrap">' +
                   '<div class="notes-text">' +
                     (srv.notes ? '<span class="notes-label">Σημειώσεις:</span>' + esc(srv.notes) : '') +
                   '</div>' +
-                  (shop.stampUrl ? '<img class="notes-stamp" src="' + esc(shop.stampUrl) + '" alt="Stamp" />' : '') +
+                  (visitShop.stampUrl ? '<img class="notes-stamp" src="' + esc(visitShop.stampUrl) + '" alt="Stamp" />' : '') +
                 '</div>'
               : '';
 
@@ -785,7 +795,7 @@
                     '</div>' +
                   '</div>' +
                   '<div class="visit-right">' +
-                    '<span class="visit-shop-tag">' + esc(shop.name || '') + '</span>' +
+                    '<span class="visit-shop-tag">' + esc(visitShop.name || defaultShop.name || '') + '</span>' +
                     '<span class="chevron">' + ICON_CHEVRON + '</span>' +
                   '</div>' +
                 '</button>' +
@@ -794,9 +804,9 @@
                     '<div class="print-visit-bar">' +
                       '<span class="pvb-date">' + esc(dateStr) + '</span>' +
                       (srv.km ? '<span class="pvb-km">ΧΛΜ: ' + esc(srv.km) + '</span>' : '') +
-                      '<span class="pvb-shop">' + esc(shop.name || '') + '</span>' +
+                      '<span class="pvb-shop">' + esc(visitShop.name || defaultShop.name || '') + '</span>' +
                     '</div>' +
-                    (shop.stampUrl ? '<img class="stamp-watermark" src="' + esc(shop.stampUrl) + '" alt="Stamp" />' : '') +
+                    (visitShop.stampUrl ? '<img class="stamp-watermark" src="' + esc(visitShop.stampUrl) + '" alt="Stamp" />' : '') +
                     '<div class="cats-wrap">' + catsHtml + '</div>' +
                   '</div>' +
                   notesSection +
@@ -826,6 +836,10 @@
             '</a>'
           : '';
 
+        const networkBadgeHtml = networkShopCount > 1
+          ? '<span style="margin-left:auto;font-size:10px;font-weight:700;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 8px;border-radius:9999px;letter-spacing:0.04em;">• ' + networkShopCount + ' συνεργεία δικτύου</span>'
+          : '';
+
         app.innerHTML =
           '<header class="header">' +
             '<div class="header-top-bar"></div>' +
@@ -852,7 +866,7 @@
             : '') +
           '<main class="history-wrap">' +
             '<div class="history-heading-wrap">' +
-              '<h3 class="history-heading">' + ICON_HISTORY + ' Ιστορικό Εργασιών</h3>' +
+              '<h3 class="history-heading">' + ICON_HISTORY + ' Ιστορικό Εργασιών' + networkBadgeHtml + '</h3>' +
             '</div>' +
             '<div class="visit-list">' + visitsHtml + '</div>' +
           '</main>' +
